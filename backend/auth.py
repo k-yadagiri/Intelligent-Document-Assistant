@@ -27,7 +27,7 @@ load_dotenv()
 
 # In a real production app this comes from a secrets manager, not .env.
 # For this assignment, .env is fine — just don't commit it.
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "dev-only-secret-change-me")
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
