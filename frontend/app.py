@@ -16,7 +16,13 @@ Then run this:           streamlit run app.py
 import requests
 import streamlit as st
 
-API_URL = "http://127.0.0.1:8000"
+import os
+
+try:
+    API_URL = st.secrets["API_URL"]
+except Exception:
+    API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+API_URL = API_URL.rstrip("/")
 
 st.set_page_config(page_title="Intelligent Document Assistant", page_icon="📄", layout="wide")
 
@@ -198,4 +204,3 @@ if st.session_state.token is None:
     login_signup_screen()
 else:
     main_app()
-
