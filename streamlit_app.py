@@ -33,6 +33,9 @@ try:
     os.environ.setdefault("GOOGLE_API_KEY", st.secrets["GOOGLE_API_KEY"])
 except Exception:
     pass  # chat will show a clear error if the key is missing
+# Streamlit Cloud's free tier can't comfortably run torch, so embeddings come
+# from the Gemini API here (rag.py reads this switch; local default is unchanged).
+os.environ.setdefault("EMBEDDING_PROVIDER", "gemini")
 # auth.py requires JWT_SECRET_KEY to exist. In this single-app version there are
 # no JWTs (login is kept in Streamlit's session), so a random value is enough.
 os.environ.setdefault("JWT_SECRET_KEY", secrets.token_urlsafe(32))
