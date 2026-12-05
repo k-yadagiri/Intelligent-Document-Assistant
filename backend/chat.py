@@ -65,6 +65,25 @@ def get_llm() -> ChatGoogleGenerativeAI:
     return _llm
 
 
+def _as_text(content) -> str:
+    """
+    Newer langchain-google-genai versions return the reply as a list of content
+    blocks (e.g. [{"type": "text", "text": "..."}]) instead of a plain string.
+    Flatten either shape into one string so it can be stored and displayed.
+    """
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                parts.append(block.get("text", ""))
+        return "".join(parts)
+    return str(content)
+
+
 def answer_question(vectorstore_path: str, question: str, k: int = 6) -> str:
     """
     Runs the full RAG chat step:
@@ -86,4 +105,5 @@ def answer_question(vectorstore_path: str, question: str, k: int = 6) -> str:
     ]
 
     response = llm.invoke(messages)
-    return response.content
+    return _as_text(response.content)
+  
